@@ -1,0 +1,178 @@
+{
+  "ran_at": "2026-11-20 13:16",
+  "task": "fixed German prompts per role, fixture page",
+  "wall_seconds": 200.8,
+  "results": [
+    {
+      "role": "SORT",
+      "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "seconds": 1.28,
+      "prompt_tokens": 251,
+      "completion_tokens": 187,
+      "usd": 0.000162,
+      "quality": 4,
+      "note": "3 of 3 claims verified",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "SORT",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "seconds": 2.29,
+      "prompt_tokens": 251,
+      "completion_tokens": 220,
+      "usd": 9.1e-05,
+      "quality": 4,
+      "note": "3 of 3 claims verified",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "SORT",
+      "model": "google/gemma-3-27b-it",
+      "seconds": 61.85,
+      "prompt_tokens": 230,
+      "completion_tokens": 164,
+      "usd": 7.2e-05,
+      "quality": 4,
+      "note": "3 of 3 claims verified",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "SORT",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "seconds": 4.18,
+      "prompt_tokens": 244,
+      "completion_tokens": 900,
+      "usd": 0.000883,
+      "quality": 0,
+      "note": "no JSON",
+      "reasoning_fallback": true
+    },
+    {
+      "role": "PLAN",
+      "model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+      "seconds": 1.1,
+      "prompt_tokens": 95,
+      "completion_tokens": 206,
+      "usd": 0.000713,
+      "quality": 3,
+      "note": "complete",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "PLAN",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "seconds": 1.82,
+      "prompt_tokens": 117,
+      "completion_tokens": 402,
+      "usd": 0.000517,
+      "quality": 3,
+      "note": "complete",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "PLAN",
+      "model": "zai-org/GLM-5.3",
+      "seconds": 12.1,
+      "prompt_tokens": 89,
+      "completion_tokens": 688,
+      "usd": 0.003152,
+      "quality": 3,
+      "note": "complete",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "PLAN",
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "seconds": 9.13,
+      "prompt_tokens": 237,
+      "completion_tokens": 815,
+      "usd": 0.008624,
+      "quality": 3,
+      "note": "complete",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "WRITE",
+      "model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+      "seconds": 1.46,
+      "prompt_tokens": 156,
+      "completion_tokens": 295,
+      "usd": 0.001041,
+      "quality": 1,
+      "note": "failed: No dashes, Has verified source link",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "WRITE",
+      "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "seconds": 1.44,
+      "prompt_tokens": 160,
+      "completion_tokens": 130,
+      "usd": 0.00011,
+      "quality": 1,
+      "note": "failed: Has verified source link",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "WRITE",
+      "model": "moonshotai/Kimi-K3.1-Pro",
+      "seconds": 12.5,
+      "prompt_tokens": 301,
+      "completion_tokens": 974,
+      "usd": 0.010342,
+      "quality": 3,
+      "note": "rules passed",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "WRITE",
+      "model": "zai-org/GLM-5.3",
+      "seconds": 45.45,
+      "prompt_tokens": 151,
+      "completion_tokens": 4000,
+      "usd": 0.017811,
+      "quality": 0,
+      "note": "no JSON",
+      "reasoning_fallback": true
+    },
+    {
+      "role": "JUDGE",
+      "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "seconds": 0.75,
+      "prompt_tokens": 165,
+      "completion_tokens": 53,
+      "usd": 6.5e-05,
+      "quality": 3,
+      "note": "score 5",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "JUDGE",
+      "model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+      "seconds": 1.4,
+      "prompt_tokens": 160,
+      "completion_tokens": 396,
+      "usd": 0.001348,
+      "quality": 3,
+      "note": "score 5",
+      "reasoning_fallback": false
+    },
+    {
+      "role": "JUDGE",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "seconds": 1.69,
+      "prompt_tokens": 179,
+      "completion_tokens": 302,
+      "usd": 0.000416,
+      "quality": 3,
+      "note": "score 4",
+      "reasoning_fallback": false
+    }
+  ],
+  "chosen": {
+    "SORT": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "PLAN": "nvidia/Nemotron-3-Ultra-550b-a55b",
+    "WRITE": "moonshotai/Kimi-K3.1-Pro",
+    "JUDGE": "Qwen/Qwen3-235B-A22B-Instruct-2507"
+  }
+}

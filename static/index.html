@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis-Scout</title>
+<style>
+:root{--green:#1B3A2D;--green2:#24503d;--gold:#C9A84C;--cream:#EDE5CC;--cream2:#F6F1E3;--ink:#1d1b16;--muted:#6b665a;--line:#d9d0b6;--ok:#2d7a4f;--bad:#a63d2f;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600;margin:0}
+header{background:var(--green);color:var(--cream);padding:18px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:26px;letter-spacing:.3px}
+header h1 span{color:var(--gold)}
+header .sub{opacity:.85;font-size:14px}
+header .keys{margin-left:auto;font-size:12px;display:flex;gap:10px}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px}
+.pill.on{border-color:var(--gold);color:var(--gold)}
+.pill.off{border-color:#e39c90;color:#f3b9ae}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
+.card{background:var(--cream2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:19px;color:var(--green);margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=text]{min-width:260px}
+textarea{width:100%;min-height:170px}
+button{font:inherit;padding:9px 16px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--green)}
+button.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:#fff;display:flex;gap:8px;align-items:center}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:#bbb}
+.chip.running .dot{background:var(--gold);animation:p 1s infinite}
+.chip.done .dot{background:var(--ok)}
+.chip.error .dot{background:var(--bad)}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;margin-bottom:14px}
+.practice h3{font-size:18px;color:var(--green)}
+.score{float:right;font-family:"Iowan Old Style",Georgia,serif;font-size:30px;color:var(--green);line-height:1}
+.score small{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;color:var(--muted);text-align:right}
+.meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.meta a{color:var(--green2)}
+.badge{display:inline-block;font-size:11px;border-radius:4px;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--cream2)}
+.badge.ok{border-color:var(--ok);color:var(--ok)}
+.badge.bad{border-color:var(--bad);color:var(--bad)}
+.badge.gold{border-color:var(--gold);color:#7a5e14}
+.claims li{margin-bottom:5px;font-size:13.5px}
+.claims q{font-style:italic;color:#3a3a3a}
+.claims a{color:var(--green2);font-size:12px}
+.dropped{color:var(--muted);font-size:12.5px;text-decoration:line-through}
+.plan{background:var(--cream2);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0}
+.plan b{color:var(--green)}
+.draft{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px;background:#fffdf7}
+.draft .subj{font-weight:600;margin-bottom:6px}
+.draft pre{white-space:pre-wrap;font:inherit;margin:0 0 10px}
+.status{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.status.approved{color:var(--ok)} .status.rejected{color:var(--bad)}
+.timeline{font-size:12.5px;max-height:420px;overflow:auto}
+.timeline div{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.timeline .m{color:var(--muted);font-family:Menlo,monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer.tot{position:fixed;bottom:0;left:0;right:0;background:var(--green);color:var(--cream);padding:10px 24px;display:flex;gap:28px;font-size:14px;flex-wrap:wrap;z-index:5}
+footer.tot b{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.note{font-size:12.5px;color:var(--muted)}
+.err{color:var(--bad);font-weight:600}
+.roles td:first-child{font-weight:600;color:var(--green)}
+details summary{cursor:pointer;color:var(--green2);font-size:13px}
+.hidden{display:none}
+.lede{font-size:15px;max-width:800px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>SpitalVerse <span>Praxis-Scout</span></h1><div class="sub">Finds private practices, verifies every claim against its source, drafts the first email. A human decides. There is no send function.</div></div>
+  <div class="keys" id="keys"></div>
+</header>
+<main>
+  <div class="card">
+    <p class="lede">Type a practice name or paste a URL to run the whole pipeline live on one practice, or search a specialty in a city (batch of up to 5). All model calls run on Nebius Token Factory, all web research on Tavily.</p>
+    <div class="row">
+      <div><label>Name a practice or paste a URL (judge mode)</label><input type="text" id="target" placeholder="e.g. praxis-beispiel.de"></div>
+      <div><label>Specialty</label><select id="specialty"><option>Plastische Chirurgie</option><option>Dermatologie</option><option>Zahnmedizin</option><option>Kieferorthopädie</option><option>Augenheilkunde</option><option>Orthopädie</option></select></div>
+      <div><label>City</label><input type="text" id="city" value="Berlin" style="min-width:120px"></div>
+      <div><label>Draft language</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+      <div><button id="go">Run scout</button></div>
+      <div id="fixwrap" class="hidden"><label>Offline demo</label><label style="color:var(--ink);font-size:13px"><input type="checkbox" id="fixture"> Use the labelled FIXTURE page (no web research)</label></div>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div id="runmsg" class="note"></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div id="practices"></div>
+      <div class="card hidden" id="exportcard">
+        <h2>CRM-ready export</h2>
+        <p class="note">Fields: id, name, company, city, segment, email (only if publicly listed), website, score, approved_draft, sources. Nothing is written to any CRM. The owner imports this file later.</p>
+        <button class="alt" id="dljson">Download JSON</button> <button class="alt" id="dlcsv">Download CSV</button>
+      </div>
+      <div class="card hidden" id="comparecard">
+        <h2>Model comparison</h2>
+        <p class="note">Same verified facts, two models, real numbers from the calls. The judge is a third model with a stated rubric (1 to 5).</p>
+        <div class="row">
+          <div><label>Model A</label><select id="cmpA"></select></div>
+          <div><label>Model B</label><select id="cmpB"></select></div>
+          <div><label>Practice</label><select id="cmpP"></select></div>
+          <div><button id="cmpWrite">Compare WRITE step</button></div>
+          <div><button class="alt" id="cmpSort">Compare SORT step</button></div>
+        </div>
+        <div id="cmpout"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="card">
+        <h2>Model roles</h2>
+        <table class="roles" id="roles"></table>
+        <p class="note">Prices live from Nebius /models, USD per million tokens. Defaults chosen by bench.py.</p>
+      </div>
+      <div class="card">
+        <h2>Call timeline</h2>
+        <div class="timeline" id="timeline"><span class="note">No calls yet.</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="tot"><span>Run cost <b id="tusd">$0.0000</b></span><span>Elapsed <b id="tsec">0 s</b></span><span>Calls <b id="tcalls">0</b></span><span>Tokens <b id="ttok">0</b></span><span style="margin-left:auto">Drafts only. Nothing is sent, posted or written to a CRM.</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let runId=null, practices={}, calls=[], status=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=4)=>Number(n||0).toFixed(d);
+
+async function loadStatus(){
+  status=await (await fetch('/api/status')).json();
+  $('keys').innerHTML=`<span class="pill ${status.keys.nebius?'on':'off'}">Nebius ${status.keys.nebius?'key present':'key missing'}</span><span class="pill ${status.keys.tavily?'on':'off'}">Tavily ${status.keys.tavily?'key present':'key missing'}</span>`;
+  $('roles').innerHTML='<tr><th>Role</th><th>Model</th><th>$/M in</th><th>$/M out</th></tr>'+status.roles.map(r=>`<tr><td>${r.role}</td><td title="${esc(r.note)}">${esc(r.model.split('/').pop())}${r.reasoning?' <span class="badge gold">reasoning</span>':''}</td><td>${r.usd_per_m_prompt}</td><td>${r.usd_per_m_completion}</td></tr>`).join('');
+  const opts=status.models.map(m=>`<option>${esc(m)}</option>`).join('');
+  $('cmpA').innerHTML=opts; $('cmpB').innerHTML=opts;
+  const w=status.roles.find(r=>r.role==='WRITE').model; $('cmpA').value=w;
+  $('cmpB').value=status.models.includes('Qwen/Qwen3-235B-A22B-Instruct-2507')&&w!=='Qwen/Qwen3-235B-A22B-Instruct-2507'?'Qwen/Qwen3-235B-A22B-Instruct-2507':status.models.find(m=>m!==w);
+  if(status.fixture_allowed) $('fixwrap').classList.remove('hidden');
+  if(!status.keys.tavily) $('runmsg').innerHTML='<span class="err">TAVILY_API_KEY missing.</span> Web research is not possible until the key is in the .env file. No results are faked.';
+}
+const STEPS=['Discover','Score','Plan','Draft'];
+function renderSteps(state={}){
+  $('steps').innerHTML=STEPS.map(s=>{const st=state[s]||{};return `<span class="chip ${st.status||''}"><span class="dot"></span>${s}${st.detail?' <span class="note">'+esc(st.detail)+'</span>':''}</span>`}).join('');
+}
+let stepState={};
+function totals(t){ $('tusd').textContent='$'+fmt(t.usd,4); $('tsec').textContent=t.seconds+' s'; $('tcalls').textContent=t.calls; $('ttok').textContent=t.tokens; }
+function addCall(c){calls.push(c);renderTimeline();}
+function renderTimeline(){
+  $('timeline').innerHTML=calls.slice().reverse().map(c=>`<div><span class="m" title="${esc(c.model)}">${esc(c.step)} · ${esc(c.model.split('/').pop())}${c.used_reasoning_fallback?' (reasoning fallback)':''}${c.ok?'':' <span class=err>empty</span>'}</span><span>${c.seconds}s · $${fmt(c.usd,5)}</span></div>`).join('');
+  const t={usd:calls.reduce((a,c)=>a+c.usd,0),seconds:$('tsec').textContent.replace(' s',''),calls:calls.length,tokens:calls.reduce((a,c)=>a+c.prompt_tokens+c.completion_tokens,0)}; totals(t);
+}
+function badge(ok,name,detail){return `<span class="badge ${ok?'ok':'bad'}" title="${esc(detail||'')}">${ok?'pass':'fail'}: ${esc(name)}</span>`}
+function renderPractices(){
+  const list=Object.values(practices).sort((a,b)=>(b.score?.total||0)-(a.score?.total||0));
+  $('practices').innerHTML=list.map(p=>{
+    const sc=p.score?`<div class="score">${p.score.total}<small>fit score, assessment</small></div>`:'';
+    const ev=p.evidence?`<span class="badge ${p.evidence.verified?'ok':'bad'}">${esc(p.evidence.label)}</span>`:'';
+    const claims=(p.claims||[]).map(c=>`<li>${esc(c.claim)} <q>${esc(c.quote)}</q> <a href="${esc(c.url)}" target="_blank" rel="noopener">source</a></li>`).join('');
+    const dropped=(p.dropped||[]).map(c=>`<li class="dropped">${esc(c.claim)}: ${esc(c.reason)}</li>`).join('');
+    const parts=p.score?.parts?Object.entries(p.score.parts).map(([k,v])=>`<span class="badge">${k} ${v}/5</span>`).join(''):'';
+    const plan=p.plan?(p.plan.error?`<div class="plan err">Plan failed: ${esc(p.plan.error)}</div>`:`<div class="plan"><b>Opening:</b> ${esc(p.plan.opening)}<br><b>Risk:</b> ${esc(p.plan.risk)}<br><b>First question:</b> ${esc(p.plan.first_question)} <span class="badge ok">input: verified facts only</span>${p.plan.grounded?'<span class="badge gold">quotes echoed</span>':''}</div>`):'';
+    let draft='';
+    if(p.draft){
+      const d=p.draft;
+      if(d.error) draft=`<div class="draft err">Draft failed: ${esc(d.error)}</div>`;
+      else{
+        const rb=(d.rules?.checks||[]).map(c=>badge(c.ok,c.name,c.detail)).join('');
+        const approved=d.status==='approved';
+        draft=`<div class="draft" id="d${p.idx}">
+          <div class="status ${d.status}">${esc(d.status)} · ${esc((d.model||'').split('/').pop())} · ${d.lang==='en'?'EN':'DE'} · ${d.attempts||1} attempt${(d.attempts||1)>1?'s':''}</div>
+          <div class="subj">Subject: ${esc(d.subject)}</div><pre>${esc(d.body)}</pre>
+          <div>${rb}</div>
+          <div class="row" style="margin-top:8px">
+            <button class="alt" onclick="editDraft(${p.idx})">Edit</button>
+            <button class="gold" onclick="act(${p.idx},'approve')" ${approved?'disabled':''}>Approve</button>
+            <button class="alt" onclick="act(${p.idx},'reject')">Reject</button>
+            <button class="alt" onclick="redraft(${p.idx})">Redraft (${$('lang').value==='de'?'EN':'DE'})</button>
+            <button class="alt" onclick="copyDraft(${p.idx})" ${approved?'':'disabled'}>Copy</button>
+            <a href="/api/eml/${runId}/${p.idx}" ${approved?'':'onclick="return false" style="opacity:.5"'}><button class="alt" ${approved?'':'disabled'}>Download .eml draft</button></a>
+            <span class="note">Approve only marks the draft. Nothing is sent.</span>
+          </div>
+          <div class="hidden" id="e${p.idx}"><label>Subject</label><input type="text" id="es${p.idx}" value="${esc(d.subject)}" style="width:100%"><label>Body</label><textarea id="eb${p.idx}">${esc(d.body)}</textarea><button onclick="saveEdit(${p.idx})">Save edit and recheck rules</button></div>
+        </div>`;
+      }
+    }
+    return `<div class="practice">${sc}<h3>${esc(p.name)}</h3>
+      <div class="meta"><a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.website)}</a> · ${esc(p.city)} · ${esc(p.segment)}${p.owner?' · owner: '+esc(p.owner):''}${p.public_email?' · public contact: '+esc(p.public_email):''} · ${p.page_count||0} pages read</div>
+      <div>${ev} ${parts}</div>
+      ${p.score?.error?`<div class="err">Score failed: ${esc(p.score.error)}</div>`:''}
+      ${claims||dropped?`<details ${p.claims?.length?'open':''}><summary>Evidence (${(p.claims||[]).length} verified, ${(p.dropped||[]).length} dropped)</summary><ul class="claims">${claims}${dropped}</ul></details>`:''}
+      ${plan}${draft}</div>`;
+  }).join('');
+  $('cmpP').innerHTML=list.filter(p=>(p.claims||[]).length).map(p=>`<option value="${p.idx}">${esc(p.name)}</option>`).join('');
+}
+async function startRun(){
+  practices={};calls=[];stepState={};renderPractices();renderTimeline();renderSteps();
+  $('go').disabled=true;$('runmsg').textContent='';
+  const body={target:$('target').value.trim(),specialty:$('specialty').value,city:$('city').value.trim()||'Berlin',lang:$('lang').value,limit:5,fixture:$('fixture').checked};
+  const r=await (await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+  runId=r.run_id;
+  const es=new EventSource('/api/stream/'+runId);
+  es.addEventListener('step',e=>{const d=JSON.parse(e.data);stepState[d.name]=d;renderSteps(stepState);});
+  es.addEventListener('call',e=>addCall(JSON.parse(e.data)));
+  es.addEventListener('practice',e=>{const p=JSON.parse(e.data);practices[p.idx]=p;renderPractices();});
+  es.addEventListener('done',e=>{const d=JSON.parse(e.data);totals(d.totals);es.close();$('go').disabled=false;$('exportcard').classList.remove('hidden');$('comparecard').classList.remove('hidden');$('runmsg').textContent='Run finished. Review the drafts below.';});
+  es.addEventListener('error',e=>{if(e.data){const d=JSON.parse(e.data);$('runmsg').innerHTML='<span class="err">'+esc(d.message)+'</span>';for(const s of STEPS){if(stepState[s]?.status==='running')stepState[s].status='error';}renderSteps(stepState);}es.close();$('go').disabled=false;});
+}
+async function act(idx,action,extra={}){
+  const r=await (await fetch('/api/draft/'+runId,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idx,action,...extra})})).json();
+  if(r.practice){practices[idx]=r.practice;renderPractices();}
+  if(r.totals){ $('tsec').textContent=r.totals.seconds+' s'; }
+}
+function editDraft(idx){$('e'+idx).classList.toggle('hidden');}
+function saveEdit(idx){act(idx,'edit',{subject:$('es'+idx).value,body:$('eb'+idx).value});}
+async function redraft(idx){const lang=$('lang').value==='de'?'en':'de';const snap=await (await fetch('/api/run/'+runId)).json();const before=snap.calls.length;await act(idx,'redraft',{lang});const after=await (await fetch('/api/run/'+runId)).json();after.calls.slice(before).forEach(addCall);}
+function copyDraft(idx){const d=practices[idx].draft;navigator.clipboard.writeText('Betreff: '+d.subject+'\n\n'+d.body);}
+$('go').onclick=startRun;
+$('dljson').onclick=()=>location.href='/api/export/'+runId+'.json';
+$('dlcsv').onclick=()=>location.href='/api/export/'+runId+'.csv';
+async function compare(kind){
+  $('cmpout').innerHTML='<p class="note">Running both models...</p>';
+  const body={kind,model_a:$('cmpA').value,model_b:$('cmpB').value,idx:Number($('cmpP').value),lang:$('lang').value};
+  const snap0=await (await fetch('/api/run/'+runId)).json();const before=snap0.calls.length;
+  const r=await (await fetch('/api/compare/'+runId,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+  const snap=await (await fetch('/api/run/'+runId)).json();snap.calls.slice(before).forEach(addCall);
+  if(r.error){$('cmpout').innerHTML='<p class="err">'+esc(r.error)+'</p>';return;}
+  if(kind==='write'){
+    $('cmpout').innerHTML=`<p class="note">Judge: ${esc(r.judge_model)}. Rubric: 5 specific and natural with one sourced observation and a clear question, 3 correct but generic, 1 hype or unsupported claims.</p>
+    <table><tr><th>Model</th><th>Seconds</th><th>Tokens</th><th>USD</th><th>Rules</th><th>Judge</th><th>Draft</th></tr>${r.rows.map(x=>`<tr><td>${esc(x.model.split('/').pop())}</td><td>${x.seconds}</td><td>${x.tokens}</td><td>$${fmt(x.usd,5)}</td><td>${x.rules_passed?'<span class="badge ok">pass</span>':'<span class="badge bad">fail: '+esc(x.rules_failed.join(', '))+'</span>'}</td><td><b>${x.judge_score}/5</b><br><span class="note">${esc(x.judge_reason)}</span></td><td style="max-width:360px"><b>${esc(x.draft.subject||'')}</b><br><span style="white-space:pre-wrap;font-size:12.5px">${esc(x.draft.body||x.draft.error||'')}</span></td></tr>`).join('')}</table>
+    <p><b>Takeaway:</b> ${esc(r.takeaway)}</p>`;
+  } else {
+    $('cmpout').innerHTML=`<table><tr><th>Model</th><th>Seconds (slowest call)</th><th>Tokens</th><th>USD</th><th>Verified claims</th><th>Dropped</th><th>Scores</th></tr>${r.rows.map(x=>`<tr><td>${esc(x.model.split('/').pop())}</td><td>${x.seconds}</td><td>${x.tokens}</td><td>$${fmt(x.usd,5)}</td><td>${x.verified_claims}</td><td>${x.dropped_claims}</td><td class="note">${esc(Object.entries(x.scores).map(([k,v])=>k+': '+v).join(' · '))}</td></tr>`).join('')}</table><p><b>Takeaway:</b> ${esc(r.takeaway)}</p>`;
+  }
+}
+$('cmpWrite').onclick=()=>compare('write');
+$('cmpSort').onclick=()=>compare('sort');
+renderSteps();loadStatus().then(()=>{if(location.search.includes('auto=fixture')&&status.fixture_allowed){$('fixture').checked=true;startRun();}});
+</script>
+</body>
+</html>
